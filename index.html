@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetSuite Manufacturing - คู่มืออ้างอิงระบบการผลิต</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-light: #e8effc;
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --border: #e5e7eb;
+    --accent-1: #1a56db;
+    --accent-2: #059669;
+    --accent-3: #d97706;
+    --accent-4: #dc2626;
+    --accent-5: #7c3aed;
+    --accent-6: #0891b2;
+    --accent-7: #be185d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .header {
+    background: linear-gradient(135deg, #1e3a5f, #1a56db);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+  .header p { opacity: 0.85; font-size: 0.95rem; }
+  .nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    position: sticky;
+    top: 76px;
+    z-index: 99;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .nav button:hover { background: var(--bg); color: var(--text); }
+  .nav button.active { background: var(--primary); color: white; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-light);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card h3 {
+    font-size: 1.05rem;
+    margin: 1.2rem 0 0.6rem;
+    color: var(--primary);
+  }
+  .card h4 {
+    font-size: 0.95rem;
+    margin: 1rem 0 0.5rem;
+    color: var(--text);
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: white;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-size: 0.88rem;
+  }
+  th {
+    background: #f1f5f9;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+  }
+  td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:hover td { background: #f8fafc; }
+  .table-wrap { overflow-x: auto; }
+  code {
+    background: #f1f5f9;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: #e11d48;
+  }
+  pre {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin: 0.75rem 0;
+  }
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .flow-step {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  .flow-arrow { color: var(--text-light); font-size: 1.2rem; }
+  .highlight {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 0.75rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.75rem 0;
+    font-size: 0.9rem;
+  }
+  .status-flow {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+  }
+  .status-box {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+  }
+  .s-planned { background: #6b7280; }
+  .s-released { background: #2563eb; }
+  .s-inprocess { background: #d97706; }
+  .s-built { background: #059669; }
+  .s-closed { background: #1e293b; }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .overview-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 4px solid;
+  }
+  .overview-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .overview-card h3 { margin: 0 0 0.3rem; font-size: 1rem; color: var(--text); }
+  .overview-card p { font-size: 0.85rem; color: var(--text-light); margin: 0; }
+  .oc-1 { border-left-color: var(--accent-1); }
+  .oc-2 { border-left-color: var(--accent-2); }
+  .oc-3 { border-left-color: var(--accent-3); }
+  .oc-4 { border-left-color: var(--accent-4); }
+  .oc-5 { border-left-color: var(--accent-5); }
+  .oc-6 { border-left-color: var(--accent-6); }
+  .oc-7 { border-left-color: var(--accent-7); }
+  ul, ol { padding-left: 1.5rem; margin: 0.5rem 0; }
+  li { margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .tag {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    background: #dbeafe;
+    color: #1e40af;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 0.75rem 0;
+  }
+  .compare-box {
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+  }
+  .compare-box.left { background: #ecfdf5; border: 1px solid #a7f3d0; }
+  .compare-box.right { background: #fef3c7; border: 1px solid #fde68a; }
+  .compare-box h4 { margin-bottom: 0.5rem; }
+  @media (max-width: 768px) {
+    .compare-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.4rem; }
+    .nav { gap: 0.15rem; }
+    .nav button { font-size: 0.75rem; padding: 0.4rem 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>NetSuite Manufacturing - คู่มืออ้างอิงระบบการผลิต</h1>
+  <p>เอกสารอ้างอิง Manufacturing Module ครบทั้ง 7 บท</p>
+</div>
+
+<div class="nav" id="nav">
+  <button class="active" onclick="show('overview')">ภาพรวม</button>
+  <button onclick="show('s1')">01 การตั้งค่า</button>
+  <button onclick="show('s2')">02 Assembly & BOM</button>
+  <button onclick="show('s3')">03 Routing</button>
+  <button onclick="show('s4')">04 Work Order</button>
+  <button onclick="show('s5')">05 Demand Planning</button>
+  <button onclick="show('s6')">06 Advanced Mfg</button>
+  <button onclick="show('s7')">07 รายงาน & KPIs</button>
+</div>
+
+<div class="container">
+
+<!-- OVERVIEW -->
+<div id="overview" class="section active">
+  <div class="card">
+    <h2>ภาพรวม Manufacturing Module</h2>
+    <p style="margin-bottom:1rem;color:var(--text-light)">คลิกการ์ดด้านล่างเพื่อไปยังบทที่ต้องการ</p>
+    <div class="overview-grid">
+      <div class="overview-card oc-1" onclick="show('s1')">
+        <h3>01 &mdash; การตั้งค่าระบบ</h3>
+        <p>เปิดใช้งาน Features, ตั้งค่า Manufacturing Preferences, Accounting Preferences, สิทธิ์และบทบาท</p>
+      </div>
+      <div class="overview-card oc-2" onclick="show('s2')">
+        <h3>02 &mdash; Assembly Item & BOM</h3>
+        <p>รายการ Assembly, Advanced BOM, BOM Revisions, Phantom Assemblies, นำเข้า CSV</p>
+      </div>
+      <div class="overview-card oc-3" onclick="show('s3')">
+        <h3>03 &mdash; Manufacturing Routing</h3>
+        <p>เส้นทางการผลิต, Work Centers, Cost Templates, Operation Tasks</p>
+      </div>
+      <div class="overview-card oc-4" onclick="show('s4')">
+        <h3>04 &mdash; วงจร Work Order</h3>
+        <p>ฟิลด์ WO, ลำดับสถานะ, Quick Build vs WIP, การบันทึกบัญชี, Backflush, สร้างแบบกลุ่ม</p>
+      </div>
+      <div class="overview-card oc-5" onclick="show('s5')">
+        <h3>05 &mdash; Demand Planning</h3>
+        <p>วิธีการพยากรณ์, แผนจัดหาวัตถุดิบ, Time-Phased vs Reorder Point</p>
+      </div>
+      <div class="overview-card oc-6" onclick="show('s6')">
+        <h3>06 &mdash; Advanced Manufacturing</h3>
+        <p>SuiteApp Bundles, Work Bench, Mobile, Quality Management, เปรียบเทียบ SAP B1</p>
+      </div>
+      <div class="overview-card oc-7" onclick="show('s7')">
+        <h3>07 &mdash; รายงาน & KPIs</h3>
+        <p>รายงานมาตรฐาน, สูตร Saved Search, KPIs สำหรับ Dashboard, ตรวจสอบ GL</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ลำดับการเปิดใช้งานที่แนะนำ</h2>
+    <div class="flow">
+      <div class="flow-step">Inventory</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Multi-Location Inventory</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Assembly Items</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Advanced BOM</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Standard Costing</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Manufacturing WIP</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Routing</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Backflush</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ลำดับสถานะ Work Order</h2>
+    <div class="status-flow">
+      <span class="status-box s-planned">Planned</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="status-box s-released">Released</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="status-box s-inprocess">In Process</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="status-box s-built">Built</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="status-box s-closed">Closed</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>การบันทึกบัญชี WIP แต่ละขั้นตอน</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ขั้นตอน</th><th>Debit</th><th>Credit</th></tr>
+        <tr><td><strong>เบิกวัตถุดิบ (Issue)</strong></td><td>WIP</td><td>สินค้าคงคลังวัตถุดิบ</td></tr>
+        <tr><td><strong>รับสินค้าสำเร็จรูป (Completion)</strong></td><td>สินค้าคงคลังสำเร็จรูป</td><td>WIP</td></tr>
+        <tr><td><strong>ปิด Work Order (Variance)</strong></td><td>Production Variance</td><td>WIP</td></tr>
+        <tr><td><strong>Quick Build (ไม่ใช้ WIP)</strong></td><td>สินค้าคงคลังสำเร็จรูป</td><td>สินค้าคงคลังวัตถุดิบ</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: SETUP -->
+<div id="s1" class="section">
+  <div class="card">
+    <h2><span class="badge" style="background:var(--accent-1)">01</span> เปิดใช้งาน Features</h2>
+    <p style="margin-bottom:0.75rem;color:var(--text-light)">Setup &gt; Company &gt; Enable Features &gt; Items &amp; Inventory subtab</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>#</th><th>Feature</th><th>คำอธิบาย</th><th>ต้องเปิดก่อน</th></tr>
+        <tr><td>1</td><td><strong>Inventory</strong></td><td>ระบบติดตามสินค้าคงคลังพื้นฐาน &mdash; ต้องเปิดเป็นอันดับแรก</td><td>ไม่มี</td></tr>
+        <tr><td>2</td><td><strong>Multi-Location Inventory</strong></td><td>ติดตามสต็อกหลายคลัง/สาขา</td><td>Locations</td></tr>
+        <tr><td>3</td><td><strong>Assembly Items</strong></td><td>รายการ Assembly, BOMs, build/unbuild, work orders</td><td>Inventory</td></tr>
+        <tr><td>4</td><td><strong>Advanced BOM</strong></td><td>BOM record แยก, รองรับหลาย revision, หลาย BOM ต่อ assembly</td><td>Assembly Items</td></tr>
+        <tr><td>5</td><td><strong>Manufacturing Routing</strong></td><td>เส้นทางการผลิตหลายขั้นตอน, work centers, operation tasks, cost templates</td><td>Assembly + WIP + Std/Avg Costing</td></tr>
+        <tr><td>6</td><td><strong>Manufacturing WIP</strong></td><td>ขั้นตอนการผลิต 3 ขั้น (Issue &rarr; Complete &rarr; Close)</td><td>Assembly Items</td></tr>
+        <tr><td>7</td><td><strong>Standard Costing</strong></td><td>วิธีคิดต้นทุนมาตรฐาน, cost versions, บัญชี variance</td><td>Inventory + MLI</td></tr>
+        <tr><td>8</td><td><strong>Work Order Backflush</strong></td><td>เบิกวัตถุดิบ + รับสินค้าสำเร็จรูปใน transaction เดียวตามปริมาณ BOM</td><td>Assembly Items</td></tr>
+      </table>
+    </div>
+    <div class="highlight">
+      <strong>คำเตือน:</strong> Advanced BOM จะ<strong>ลบข้อมูลเมื่อปิด</strong> &mdash; NetSuite จะลบ BOM/revision ทั้งหมดที่สร้างขณะเปิดอยู่ ควรทดสอบใน Sandbox ก่อนเสมอ
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>การตั้งค่า Manufacturing Preferences</h2>
+    <p style="margin-bottom:0.5rem;color:var(--text-light)">Setup &gt; Manufacturing &gt; Manufacturing Preferences</p>
+
+    <h3>บัญชีการผลิต (Manufacturing Accounts)</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ฟิลด์</th><th>คำอธิบาย</th><th>จำเป็นเมื่อ</th></tr>
+        <tr><td>Default WIP Account</td><td>บัญชีสินทรัพย์ — Debit ตอน WO Issue, Credit ตอน Completion/Close</td><td>เปิด WIP</td></tr>
+        <tr><td>Default WIP Cost Variance Account</td><td>บัญชีค่าใช้จ่าย สำหรับ assembly ที่ใช้ actual/avg cost เมื่อ WIP คืนมูลค่าไม่ได้</td><td>เปิด WIP</td></tr>
+        <tr><td>Default Scrap Account</td><td>รับของเสีย (scrap) ตอน WO Completion</td><td>เปิด WIP</td></tr>
+        <tr><td>Default Unbuild Variance Account</td><td>รับผลต่างจากการ Unbuild Assembly</td><td>ใช้ Unbuild</td></tr>
+      </table>
+    </div>
+
+    <h3>การวางแผนและจัดตารางการผลิต</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ฟิลด์</th><th>คำอธิบาย</th><th>ค่าที่แนะนำ</th></tr>
+        <tr><td>Default Scheduling Method</td><td>วิธีจัดตารางเริ่มต้น Forward / Backward สำหรับ WO ใหม่</td><td>Backward</td></tr>
+        <tr><td>Default Commit Option</td><td>พฤติกรรมการจอง component</td><td>Available Qty</td></tr>
+        <tr><td>Issue Based on Commitment</td><td>ควบคุมว่า WO Issue สามารถเกินจำนวนที่จองไว้ได้หรือไม่</td><td>Allow Uncommitted</td></tr>
+        <tr><td>Default Work Order Status</td><td>สถานะเริ่มต้น: Firm Planned / Open Planned / Released</td><td>Released</td></tr>
+      </table>
+    </div>
+
+    <h3>การดำเนินการผลิต (Production Execution)</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ฟิลด์</th><th>คำอธิบาย</th><th>ค่าที่แนะนำ</th></tr>
+        <tr><td>Allow Overage on WO Transactions</td><td>อนุญาตให้ Issue/Completion เกินจำนวนคงเหลือ</td><td>ปิด (OFF)</td></tr>
+        <tr><td>Check Completed Qty in Prior Operations</td><td>บังคับให้จำนวนขั้นตอน N &le; จำนวนขั้นตอน N-1</td><td>Require Confirmation</td></tr>
+        <tr><td>Show Planned Capacity on Work Orders</td><td>เพิ่ม subtab Planned Time</td><td>เปิด (ถ้าใช้ routing)</td></tr>
+        <tr><td>Auto Fill Actual Production Dates</td><td>บันทึกวันที่เริ่ม/สิ้นสุดจริงบน WO อัตโนมัติ</td><td>เปิด (ON)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>สิทธิ์และบทบาท (Roles & Permissions)</h2>
+    <h3>Custom Roles ที่แนะนำ</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>บทบาท</th><th>โคลนจาก</th><th>สิทธิ์สำคัญ</th></tr>
+        <tr><td><strong>Production Planner</strong><br><small>ผู้วางแผนการผลิต</small></td><td>Warehouse Manager</td><td>WO (Full), Mark Released (Full), BOM (Edit), Routing (View)</td></tr>
+        <tr><td><strong>Shop Floor Supervisor</strong><br><small>หัวหน้าสายการผลิต</small></td><td>Warehouse Manager</td><td>WO (View), WO Issue/Completion (Edit), Backflush (Edit)</td></tr>
+        <tr><td><strong>Production Worker</strong><br><small>พนักงานผลิต</small></td><td>Employee Center</td><td>WO (View), WO Completion (Create), Operation Task (Edit)</td></tr>
+        <tr><td><strong>Cost Accountant</strong><br><small>นักบัญชีต้นทุน</small></td><td>Accountant</td><td>Std Cost Version (Full), Mfg Cost Template (Full), WO Completion (View only)</td></tr>
+        <tr><td><strong>Mobile Operator</strong><br><small>ผู้ปฏิบัติงานมือถือ</small></td><td>สร้างใหม่</td><td>Custom Lists (View), Manage Acctg Periods (View), BOM (View), Mfg Mobile Prefs (Full)</td></tr>
+      </table>
+    </div>
+    <div class="highlight">
+      <strong>หมายเหตุ:</strong> ไม่มี Production Worker role สำเร็จรูป &mdash; ต้องสร้าง custom role เอง ลำดับสิทธิ์: <code>None &lt; View &lt; Create &lt; Edit &lt; Full</code>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: ASSEMBLY & BOM -->
+<div id="s2" class="section">
+  <div class="card">
+    <h2><span class="badge" style="background:var(--accent-2)">02</span> Assembly Item Record</h2>
+    <p style="margin-bottom:0.5rem;color:var(--text-light)">Lists &gt; Accounting &gt; Items &gt; New &gt; Assembly/Bill of Materials</p>
+    <h3>แผนผัง Subtab</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Subtab</th><th>วัตถุประสงค์</th></tr>
+        <tr><td>Purchasing/Inventory</td><td>ควบคุมสต็อก, สั่งซื้อซ้ำ, ATP, เติมสินค้า, ตั้งค่า Phantom</td></tr>
+        <tr><td>Manufacturing</td><td>รายการ BOM + ค่าเริ่มต้น master/location; รายการ Routing</td></tr>
+        <tr><td>Components (legacy)</td><td>รายการส่วนประกอบ &mdash; อ่านอย่างเดียวหลัง migrate ไป Advanced BOM</td></tr>
+        <tr><td>Accounting</td><td>บัญชี Asset, COGS, Income, WIP, WIP Variance, Scrap</td></tr>
+        <tr><td>Pricing</td><td>ราคาพื้นฐาน, ระดับราคา, Pricing Matrix</td></tr>
+        <tr><td>Subsidiaries</td><td>บริษัทย่อย, Include Children, Class/Dept/Location แยกตาม sub</td></tr>
+        <tr><td>Vendors</td><td>ผู้ขายที่ต้องการ, Vendor Code, สกุลเงิน, ราคาซื้อ</td></tr>
+      </table>
+    </div>
+    <div class="highlight">
+      ตั้งแต่ NetSuite <strong>2023.1</strong> ไม่รองรับ BOM แบบฝังใน Assembly Item แล้ว ต้องใช้ <strong>Advanced BOM</strong> เท่านั้น
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Bill of Materials (Advanced BOM)</h2>
+    <p style="margin-bottom:0.5rem;color:var(--text-light)">Lists &gt; Supply Chain &gt; Bills of Materials</p>
+    <h3>ฟิลด์ส่วนหัว BOM</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ฟิลด์</th><th>คำอธิบาย</th></tr>
+        <tr><td>Name</td><td>ชื่อ BOM (จำเป็น)</td></tr>
+        <tr><td>Available for All Assemblies</td><td>ถ้าไม่ติ๊ก ให้ใช้ Restrict to Assemblies ระบุ assembly ที่ต้องการ</td></tr>
+        <tr><td>Available for All Locations</td><td>ถ้าไม่ติ๊ก ให้ใช้ Restrict to Locations ระบุ location ที่ต้องการ</td></tr>
+        <tr><td>Use Component Yield</td><td>เปิดใช้ yield% ต่อรายการ</td></tr>
+        <tr><td>Subsidiary</td><td>บริษัทย่อยที่เป็นเจ้าของ (OneWorld)</td></tr>
+      </table>
+    </div>
+
+    <h3>ฟิลด์ BOM Revision</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ฟิลด์</th><th>คำอธิบาย</th></tr>
+        <tr><td>Effective Start Date</td><td>จำเป็น &mdash; วันที่ revision นี้เริ่มมีผล</td></tr>
+        <tr><td>Effective End Date</td><td>วันที่ revision นี้หมดอายุ</td></tr>
+        <tr><td>Components sublist</td><td>Item, Quantity, BOM Quantity, Component Yield, Line Type, Item Source</td></tr>
+      </table>
+    </div>
+
+    <h3>วงจรชีวิต Revision</h3>
+    <div class="flow">
+      <div class="flow-step">Draft (ร่าง)</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Active (เริ่มมีผล &le; วันนี้)</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Expired (หมดอายุ)</div>
+    </div>
+    <ul>
+      <li>มีได้เพียง <strong>1 revision</strong> ที่ active ในเวลาเดียวกัน</li>
+      <li>วันที่ Start/End ห้ามซ้อนกัน</li>
+      <li>Revision ใหม่ที่ไม่กำหนด End Date จะตั้ง End Date ของ revision เก่าเป็น (วันเริ่มใหม่ - 1 วัน) อัตโนมัติ</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Phantom Assemblies & BOM หลายระดับ</h2>
+    <ul>
+      <li>ติ๊ก <strong>Phantom</strong> ใน Inventory Management &rarr; Item Source จะเปลี่ยนเป็น Phantom อัตโนมัติ</li>
+      <li>ติ๊ก <strong>Mark Sub-Assemblies Phantom</strong> สำหรับ phantom ที่ซ้อนกันหลายชั้น</li>
+      <li>Build Assembly จะ<strong>ไม่สร้าง</strong> inventory ของ phantom &mdash; จะกระจาย component เข้า WO หลักแทน</li>
+    </ul>
+    <h3>ค่า Item Source</h3>
+    <div class="flow">
+      <div class="flow-step">Stock</div>
+      <div class="flow-step">Phantom</div>
+      <div class="flow-step">Purchase Order</div>
+      <div class="flow-step">Work Order</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ลำดับการนำเข้า CSV</h2>
+    <ol>
+      <li>นำเข้าส่วนหัว Assembly Item</li>
+      <li>นำเข้า BOM records</li>
+      <li>นำเข้า BOM Revisions พร้อม components (ใช้ Multiple Files to Upload)</li>
+      <li>เชื่อมโยง BOM กับ assembly ผ่าน Manufacturing subtab (หรือ SuiteScript)</li>
+    </ol>
+    <div class="highlight">
+      <strong>คำเตือน:</strong> การแทนที่ sublist ด้วย CSV จะ<strong>ลบข้อมูลเดิมทั้งหมด</strong> &mdash; ควร backup ด้วย saved search ก่อน
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: ROUTING -->
+<div id="s3" class="section">
+  <div class="card">
+    <h2><span class="badge" style="background:var(--accent-3)">03</span> Manufacturing Routing (เส้นทางการผลิต)</h2>
+    <p style="margin-bottom:0.5rem;color:var(--text-light)">Lists &gt; Supply Chain &gt; Manufacturing Routings</p>
+    <h3>ขั้นตอน Routing</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ฟิลด์</th><th>คำอธิบาย</th></tr>
+        <tr><td>Operation Sequence</td><td>ลำดับขั้นตอน (10, 20, 30...)</td></tr>
+        <tr><td>Operation Name</td><td>ชื่อขั้นตอน เช่น "ตัด", "ประกอบ", "QC"</td></tr>
+        <tr><td>Work Center</td><td>เชื่อมโยงไปยัง Work Center record</td></tr>
+        <tr><td>Cost Template</td><td>กำหนดการบันทึก WIP (อัตราค่าแรง/เครื่องจักร)</td></tr>
+        <tr><td>Setup Time</td><td>เวลาตั้งเครื่อง (คงที่ เช่น เปลี่ยนสายการผลิต)</td></tr>
+        <tr><td>Run Rate</td><td>เวลาต่อหน่วย (ต้นทุนผันแปร)</td></tr>
+        <tr><td>Machine / Labor Resources</td><td>จำนวนเครื่องจักร/พนักงานที่ทำงานพร้อมกัน</td></tr>
+        <tr><td>Connection Type</td><td>Finish-to-Start / Start-to-Finish (ทำงานคู่ขนาน)</td></tr>
+        <tr><td>Pick Components</td><td>วัตถุดิบที่ต้องเบิกในขั้นตอนนี้</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Work Center (ศูนย์งาน)</h2>
+    <p style="margin-bottom:0.5rem;color:var(--text-light)">Lists &gt; Supply Chain &gt; Work Centers</p>
+    <ul>
+      <li><strong>Name</strong> &mdash; ชื่อศูนย์งาน</li>
+      <li><strong>Locations</strong> &mdash; เลือกได้หลายสถานที่</li>
+      <li><strong>Machine / Labor Resources</strong> &mdash; จำนวนเครื่องจักร/แรงงานเริ่มต้น</li>
+      <li><strong>Default Cost Category</strong> &mdash; หมวดต้นทุนเริ่มต้น</li>
+      <li><strong>Work Calendar</strong> &mdash; เวลาทำงานและวันหยุด</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Cost Template (แม่แบบต้นทุน)</h2>
+    <p style="margin-bottom:0.5rem;color:var(--text-light)">Lists &gt; Supply Chain &gt; Manufacturing Cost Templates</p>
+    <p>จัดกลุ่มอัตราต้นทุนตาม Cost Category (ค่าแรง/เครื่องจักร &times; ตั้งเครื่อง/เดินเครื่อง &times; ทางตรง/โสหุ้ย) ผูกกับ Manufacturing Charge Items</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>รายละเอียดต้นทุน</th><th>คำอธิบาย</th></tr>
+        <tr><td>Cost Category</td><td>ค่าแรง / เครื่องจักร / โสหุ้ย</td></tr>
+        <tr><td>Cost Type</td><td>คงที่ (Fixed) / ผันแปร (Variable)</td></tr>
+        <tr><td>Item</td><td>Mfg charge item (Service หรือ Other Charge)</td></tr>
+        <tr><td>Cost Per Unit</td><td>อัตราต้นทุนต่อหน่วย</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>วงจรชีวิต Operation Task</h2>
+    <div class="status-flow">
+      <span class="status-box" style="background:#6b7280">Not Started (ยังไม่เริ่ม)</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="status-box" style="background:#d97706">In Progress (กำลังดำเนินการ)</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="status-box" style="background:#059669">Completed (เสร็จสิ้น)</span>
+    </div>
+    <p style="font-size:0.9rem;color:var(--text-light);margin-top:0.5rem">การปิด WO ต้องให้ task ทุกตัวเป็น Completed หรือ Cancelled ก่อน</p>
+  </div>
+
+  <div class="card">
+    <h2>ตัวอย่าง: Routing การประกอบเก้าอี้</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ลำดับ</th><th>ขั้นตอน</th><th>ศูนย์งาน</th><th>ตั้งเครื่อง</th><th>เวลา/ชิ้น</th><th>เครื่องจักร</th><th>แรงงาน</th><th>วัตถุดิบที่เบิก</th></tr>
+        <tr><td>10</td><td>ตัดโครง</td><td>แผนกตัด</td><td>30 นาที</td><td>5 นาที/ชิ้น</td><td>1</td><td>1</td><td>ไม้, สกรู</td></tr>
+        <tr><td>20</td><td>ประกอบ</td><td>สายการประกอบ</td><td>10 นาที</td><td>8 นาที/ชิ้น</td><td>0</td><td>2</td><td>กาว, โบลท์</td></tr>
+        <tr><td>30</td><td>ทาสี</td><td>ห้องพ่นสี</td><td>60 นาที</td><td>3 นาที/ชิ้น</td><td>1</td><td>1</td><td>สี, พื้นรองสี</td></tr>
+        <tr><td>40</td><td>QC + แพ็ค</td><td>สถานีแพ็ค</td><td>0</td><td>2 นาที/ชิ้น</td><td>0</td><td>1</td><td>กล่อง, ฉลาก</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: WORK ORDER -->
+<div id="s4" class="section">
+  <div class="card">
+    <h2><span class="badge" style="background:var(--accent-4)">04</span> Work Order &mdash; ฟิลด์สำคัญ</h2>
+
+    <h3>ส่วนหัว / ข้อมูลหลัก</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ฟิลด์</th><th>หมายเหตุ</th></tr>
+        <tr><td>Assembly</td><td>จำเป็น &mdash; <strong>เปลี่ยนไม่ได้</strong>เมื่อมี build แล้ว</td></tr>
+        <tr><td>BOM / BOM Revision</td><td>เลือกอัตโนมัติตามวันที่มีผลของ revision &amp; Production Start Date</td></tr>
+        <tr><td>WIP</td><td>Checkbox เปิดใช้ WIP flow — ใช้ได้เฉพาะสถานะ Released เท่านั้น</td></tr>
+        <tr><td>Quantity</td><td>จำเป็น &mdash; <strong>ลดจำนวนไม่ได้</strong> — ต้องปิดแล้วสร้าง WO ใหม่</td></tr>
+        <tr><td>Scheduling Method</td><td>Forward (กำหนดวันเริ่ม) หรือ Backward (กำหนดวันสิ้นสุด)</td></tr>
+        <tr><td>Production Start / End Date</td><td>คำนวณอัตโนมัติตามวิธีจัดตาราง</td></tr>
+        <tr><td>Manufacturing Routing</td><td>ใช้ได้เฉพาะเมื่อติ๊ก WIP</td></tr>
+      </table>
+    </div>
+
+    <h3>การจัดประเภท (Classification)</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ฟิลด์</th><th>หมายเหตุ</th></tr>
+        <tr><td>Subsidiary</td><td>จำเป็น (OneWorld)</td></tr>
+        <tr><td>Location</td><td>กรองรายการ WO — component ทุกตัวต้องมาจาก location เดียวกัน</td></tr>
+        <tr><td>Department / Class</td><td>เลือกล่วงหน้า, ถูกแทนที่โดย Assembly</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ลำดับการเปลี่ยนสถานะ (Status State Machine)</h2>
+    <div class="status-flow">
+      <span class="status-box s-planned">Planned</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="status-box s-released">Released</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="status-box s-inprocess">In Process</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="status-box s-built">Built</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="status-box s-closed">Closed</span>
+    </div>
+
+    <h3>แต่ละสถานะอนุญาตให้ทำอะไรได้บ้าง</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>การดำเนินการ</th><th>Planned</th><th>Released</th><th>In Process</th><th>Built</th><th>Closed</th></tr>
+        <tr><td>แก้ไขส่วนหัว</td><td>ได้</td><td>จำกัด</td><td>ไม่ได้</td><td>ไม่ได้</td><td>ไม่ได้</td></tr>
+        <tr><td>เปิด/ปิด WIP</td><td>ไม่ได้</td><td>ได้</td><td>ไม่ได้</td><td>ไม่ได้</td><td>ไม่ได้</td></tr>
+        <tr><td>จอง component</td><td>ไม่ได้</td><td>ได้</td><td>ได้</td><td>ไม่เกี่ยว</td><td>ไม่ได้</td></tr>
+        <tr><td>เบิกวัตถุดิบ (Issue)</td><td>ไม่ได้</td><td>ได้ (WIP)</td><td>ได้ (WIP)</td><td>ไม่ได้</td><td>ไม่ได้</td></tr>
+        <tr><td>รับสินค้า (Completion)</td><td>ไม่ได้</td><td>ได้ (WIP)</td><td>ได้ (WIP)</td><td>บางส่วน</td><td>ไม่ได้</td></tr>
+        <tr><td>ปิด (Close)</td><td>ไม่เกี่ยว</td><td>ได้ (บังคับ)</td><td>ได้</td><td>ได้</td><td>&mdash;</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>เปรียบเทียบ Quick Build vs WIP</h2>
+    <div class="compare-grid">
+      <div class="compare-box left">
+        <h4>Quick Build (ไม่ใช้ WIP)</h4>
+        <ul>
+          <li>Transaction เดียว: Dr สินค้าสำเร็จรูป / Cr วัตถุดิบ</li>
+          <li>ไม่มี routing/operations</li>
+          <li>รองรับทุกวิธีคิดต้นทุน</li>
+          <li>เหมาะสำหรับงานประกอบง่ายและรวดเร็ว</li>
+        </ul>
+      </div>
+      <div class="compare-box right">
+        <h4>WIP (Issue / Complete / Close)</h4>
+        <ul>
+          <li>บันทึกบัญชี 3 ขั้นตอนผ่าน WIP account</li>
+          <li>รองรับ Manufacturing Routing</li>
+          <li>ใช้ได้เฉพาะ Standard หรือ Average cost</li>
+          <li>เหมาะสำหรับการผลิตหลายขั้นตอนที่ต้องติดตาม</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ขั้นตอนการทำงาน WIP</h2>
+    <div class="flow">
+      <div class="flow-step">เบิกวัตถุดิบ (Issue)<br><small>Dr WIP / Cr Inventory</small></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">รับสินค้าสำเร็จรูป (Completion)<br><small>Dr FG / Cr WIP</small></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">ปิด Work Order (Close)<br><small>Dr Variance / Cr WIP</small></div>
+    </div>
+
+    <h3>การบันทึกบัญชีแต่ละขั้นตอน</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ขั้นตอน</th><th>Debit</th><th>Credit</th></tr>
+        <tr><td><strong>เบิกวัตถุดิบ (Issue)</strong></td><td>WIP</td><td>สินค้าคงคลัง (วัตถุดิบ)</td></tr>
+        <tr><td><strong>รับสินค้า (Completion)</strong> ไม่มี backflush</td><td>สินค้าคงคลัง (สำเร็จรูป)</td><td>WIP</td></tr>
+        <tr><td><strong>รับสินค้า + Backflush</strong></td><td>สินค้าคงคลัง (สำเร็จรูป) + WIP</td><td>WIP + สินค้าคงคลัง (วัตถุดิบ)</td></tr>
+        <tr><td><strong>ปิด WO</strong> (WIP คงเหลือ)</td><td>Production Variance</td><td>WIP</td></tr>
+        <tr><td><strong>Quick Build</strong></td><td>สินค้าคงคลัง (สำเร็จรูป)</td><td>สินค้าคงคลัง (วัตถุดิบทั้งหมด)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>พฤติกรรม Backflush</h2>
+    <h3>Component ที่ไม่ต้องควบคุม (Uncontrolled)</h3>
+    <ul>
+      <li><strong>Do Not Issue</strong> &mdash; ไม่ backflush</li>
+      <li><strong>Issue Standard Qty</strong> &mdash; เบิกตามจำนวน BOM เต็ม</li>
+      <li><strong>Issue Yield Adjusted Qty</strong> &mdash; เบิกตาม BOM qty &times; yield</li>
+    </ul>
+    <h3>Component ที่ต้องควบคุม (Lot/Serial)</h3>
+    <ul>
+      <li><strong>Skip Component</strong> &mdash; ต้องเบิกด้วยตนเองพร้อมระบุ Inventory Detail</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>ข้อผิดพลาดที่พบบ่อยและวิธีแก้ไข</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ข้อผิดพลาด</th><th>สาเหตุ</th><th>วิธีแก้ไข</th></tr>
+        <tr><td>"Cannot change Assembly"</td><td>มี Build/Issue/Completion อยู่แล้ว</td><td>ย้อนกลับ transaction ทั้งหมด หรือปิดแล้วสร้าง WO ใหม่</td></tr>
+        <tr><td>WIP checkbox ถูกปิดใช้งาน</td><td>สถานะไม่ใช่ Released หรือใช้ LIFO/FIFO costing</td><td>เปลี่ยนเป็น Released; ใช้ Std หรือ Avg cost</td></tr>
+        <tr><td>Component ไม่ถูกจอง</td><td>สถานะ = Planned</td><td>เปลี่ยนเป็น Released; ตรวจสอบ commit option</td></tr>
+        <tr><td>"Cannot reduce Quantity"</td><td>NetSuite ไม่อนุญาตให้ลดจำนวนใน WO</td><td>ปิด WO ปัจจุบัน แล้วสร้างใหม่</td></tr>
+        <tr><td>เกิด variance ไม่คาดคิดตอนปิด</td><td>Standard cost เปลี่ยนระหว่าง WO; ปัญหาทศนิยม</td><td>ใช้ทศนิยม 2 ตำแหน่ง; ตรวจสอบ revaluation</td></tr>
+        <tr><td>Backflush ไม่ตัดวัตถุดิบ</td><td>ไม่ได้ติ๊ก Backflush; ตั้งเป็น "Do Not Issue"</td><td>รันใหม่พร้อมติ๊ก Backflush หรือทำ Issue แยก</td></tr>
+        <tr><td>Operations subtab ว่างเปล่า</td><td>ไม่ได้ติ๊ก WIP หรือไม่ได้กำหนด Routing</td><td>ติ๊ก WIP, กำหนด Routing, ตรวจสอบวิธีคิดต้นทุน</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: DEMAND PLANNING -->
+<div id="s5" class="section">
+  <div class="card">
+    <h2><span class="badge" style="background:var(--accent-5)">05</span> ขั้นตอนการทำ Demand Planning</h2>
+    <div class="flow">
+      <div class="flow-step">1. ตั้ง Replenishment<br>= Time Phased</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">2. คำนวณ Item<br>Demand Plan</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">3. ตรวจสอบแยกตาม<br>item &times; location</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">4. สร้าง Item<br>Supply Plan</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">5. สร้าง PO/WO<br>ผ่าน Order Items</div>
+    </div>
+    <p style="margin-top:0.75rem;color:var(--text-light);font-size:0.9rem"><strong>ข้อกำหนดเบื้องต้น:</strong> เปิด Advanced Inventory Management; item ต้องตั้ง Replenishment Method = Time Phased</p>
+  </div>
+
+  <div class="card">
+    <h2>วิธีการพยากรณ์ (Forecast Methods)</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>วิธี</th><th>เหมาะสำหรับ</th><th>ข้อมูลย้อนหลังขั้นต่ำ</th><th>หมายเหตุ</th></tr>
+        <tr><td><strong>Linear Regression</strong></td><td>สินค้าที่มีแนวโน้ม</td><td>3+ งวด</td><td>ลากเส้นตรงจากข้อมูลความต้องการย้อนหลัง</td></tr>
+        <tr><td><strong>Moving Average</strong></td><td>สินค้าที่คงที่</td><td>3+ งวด</td><td>ค่าเฉลี่ย N งวดล่าสุด</td></tr>
+        <tr><td><strong>Seasonal Average</strong></td><td>สินค้าตามฤดูกาล</td><td>12-24 เดือน</td><td>รายเดือนเท่านั้น; ต้องมีข้อมูลเต็มปี</td></tr>
+        <tr><td><strong>Sales Forecast</strong></td><td>สินค้าใหม่</td><td>ไม่จำเป็น</td><td>ดึงจาก CRM Forecast / Opportunities</td></tr>
+        <tr><td><strong>Manual</strong></td><td>กรณีพิเศษ</td><td>ไม่จำเป็น</td><td>กรอกด้วยตนเอง</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>เปรียบเทียบ Time-Phased vs Reorder Point</h2>
+    <div class="compare-grid">
+      <div class="compare-box left">
+        <h4>Time-Phased (Demand Planning)</h4>
+        <ul>
+          <li>มองไปข้างหน้า (Forward-looking)</li>
+          <li>รองรับการพยากรณ์และฤดูกาล</li>
+          <li>รองรับ BOM หลายระดับ</li>
+          <li>รองรับ DRP ข้ามหลาย location</li>
+          <li>เหมาะสำหรับสินค้าที่มีแนวโน้ม/ไม่สม่ำเสมอ/งานประกอบ</li>
+        </ul>
+      </div>
+      <div class="compare-box right">
+        <h4>Reorder Point</h4>
+        <ul>
+          <li>ตอบสนองแบบ reactive (ถึงจุดสั่งซื้อแล้วค่อยสั่ง)</li>
+          <li>ไม่มีการพยากรณ์</li>
+          <li>ระดับเดียว (Single-level)</li>
+          <li>สถานที่เดียว</li>
+          <li>เหมาะสำหรับ SKU ที่คงที่และ lead time สั้น</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight">
+      สำหรับการ implement ใหม่ ทั้งสองวิธีถูกแทนที่ด้วย <strong>Supply Planning (MRP)</strong> &mdash; เปิดตัวใน version 2022.1
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ฟิลด์ Item Record ที่สำคัญสำหรับ Demand Planning</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ฟิลด์</th><th>ผลกระทบ</th></tr>
+        <tr><td>Replenishment Method</td><td>ต้องเป็น "Time Phased" สำหรับ Demand Planning</td></tr>
+        <tr><td>Supply Type</td><td>ซื้อ (Purchase) / ผลิต (Build) / โอน (Transfer)</td></tr>
+        <tr><td>Demand Source</td><td>การพยากรณ์ / Sales Orders / ทั้งสองอย่าง</td></tr>
+        <tr><td>Lead Time</td><td>จำนวนวันตั้งแต่สั่งจนรับของ</td></tr>
+        <tr><td>Safety Stock Level</td><td>จำนวนสต็อกสำรอง</td></tr>
+        <tr><td>Demand Time Fence</td><td>ช่วงล็อก &mdash; ไม่วางแผนซ้ำในช่วงนี้</td></tr>
+        <tr><td>Planning Time Fence</td><td>ต้องตรวจสอบด้วยตนเองหากมีการเปลี่ยนแปลงในช่วงนี้</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: ADVANCED MFG -->
+<div id="s6" class="section">
+  <div class="card">
+    <h2><span class="badge" style="background:var(--accent-6)">06</span> Advanced Manufacturing SuiteApp</h2>
+    <p style="margin-bottom:0.75rem">SuiteApp แบบเสียค่าใช้จ่ายแยกต่างหาก (Bundle <strong>338113</strong>) ติดตั้งเพิ่มจาก Standard Manufacturing</p>
+
+    <h3>ความสามารถเพิ่มเติม</h3>
+    <ul>
+      <li><strong>Advanced Manufacturing Work Bench</strong> &mdash; ศูนย์ควบคุมการผลิต</li>
+      <li><strong>Gantt Scheduling</strong> &mdash; จัดตาราง forward/backward พร้อมแผนภูมิ</li>
+      <li><strong>Floor Calendars &amp; Shifts</strong> &mdash; ปฏิทินและกะทำงานแยกตาม work center</li>
+      <li><strong>Operator Badge IDs</strong> &mdash; ติดตามเวลาเริ่ม/หยุดของพนักงานและเครื่องจักร</li>
+      <li><strong>Downtime / Scrap reason codes</strong> &mdash; รหัสสาเหตุหยุดเครื่อง/ของเสีย</li>
+      <li><strong>ติดตาม WIP แบบ real-time</strong> ผ่าน Production Results</li>
+      <li><strong>Engineering Change Orders (ECO)</strong> &mdash; ระบบควบคุมการเปลี่ยนแปลงแบบมีขั้นตอน</li>
+      <li><strong>Outsourced Manufacturing</strong> &mdash; การผลิตจ้างภายนอก</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>รหัส Bundle สำคัญ</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Bundle</th><th>ID</th><th>หมายเหตุ</th></tr>
+        <tr><td><strong>Advanced Manufacturing</strong></td><td>338113</td><td>โมดูลหลัก (เสียค่าใช้จ่าย)</td></tr>
+        <tr><td><strong>Manufacturing Mobile</strong></td><td>467447</td><td>ต้องติดตั้ง SCM Mobile ก่อน</td></tr>
+        <tr><td><strong>SCM Mobile</strong></td><td>590761</td><td>ข้อกำหนดเบื้องต้นสำหรับ mobile bundles</td></tr>
+        <tr><td><strong>Quality Management</strong></td><td>467597</td><td>ส่วนเสริมเพิ่มเติม (ไม่บังคับ)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Manufacturing Mobile (467447)</h2>
+    <ul>
+      <li>เช็คอิน/เช็คเอาท์ขั้นตอน WO ด้วย barcode</li>
+      <li>เบิกวัตถุดิบที่สถานีงาน</li>
+      <li>รับสินค้าสำเร็จรูป</li>
+      <li>บันทึก Lot/Serial ด้วยการสแกน</li>
+      <li>เรียกตรวจสอบคุณภาพอัตโนมัติ (เมื่อติดตั้ง QM)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Quality Management (467597) - ระบบจัดการคุณภาพ</h2>
+    <ul>
+      <li><strong>Quality Specifications</strong> &mdash; เกณฑ์ผ่าน/ไม่ผ่าน แยกตาม item หรือขั้นตอน</li>
+      <li><strong>Inspection Plans</strong> &mdash; แผนตรวจสอบขาเข้า, ระหว่างผลิต, ขาออก</li>
+      <li><strong>Inspection Queue &amp; Records</strong> &mdash; บันทึกการวัดผลและการตัดสิน</li>
+      <li><strong>Certificate of Analysis</strong> &mdash; ใบรับรองคุณภาพพิมพ์แยกตาม lot</li>
+      <li><strong>Quarantine &amp; Non-conformance</strong> &mdash; กระบวนการกักกันและจัดการของไม่ได้มาตรฐาน</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>เปรียบเทียบ SAP B1 + Beas &rarr; NetSuite</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>SAP B1 + Beas</th><th>NetSuite Advanced Manufacturing</th></tr>
+        <tr><td>Beas Resource Calendar</td><td>Floor Calendar</td></tr>
+        <tr><td>Beas APS (Advanced Planning)</td><td>Manufacturing Scheduler</td></tr>
+        <tr><td>Beas BAS terminal</td><td>Manufacturing Mobile + AM Tablet</td></tr>
+        <tr><td>Beas QC</td><td>Quality Management SuiteApp</td></tr>
+        <tr><td>Beas BOM with revision</td><td>Advanced BOM + BOM Revision</td></tr>
+        <tr><td>Beas ECO</td><td>Engineering Change Orders</td></tr>
+        <tr><td>Beas Subcontract</td><td>Outsourced Manufacturing</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7: REPORTS -->
+<div id="s7" class="section">
+  <div class="card">
+    <h2><span class="badge" style="background:var(--accent-7)">07</span> รายงานมาตรฐานด้านการผลิต</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>#</th><th>รายงาน</th><th>เส้นทาง</th><th>วัตถุประสงค์</th></tr>
+        <tr><td>1</td><td>Inventory Valuation</td><td>Reports &gt; Inventory/Items</td><td>ภาพรวมมูลค่าสินค้าคงคลังแยกตาม item</td></tr>
+        <tr><td>2</td><td>Inventory Valuation Detail</td><td>Reports &gt; Inventory/Items</td><td>เจาะลึก transaction ที่อยู่เบื้องหลังมูลค่า</td></tr>
+        <tr><td>3</td><td>Production Variances by Item</td><td>Reports &gt; Cost Accounting</td><td>ผลต่างแยกตาม cost category (Std Cost เท่านั้น)</td></tr>
+        <tr><td>4</td><td>Purchase Price Variances</td><td>Reports &gt; Cost Accounting</td><td>ผลต่างราคาซื้อ (PO vs ต้นทุนมาตรฐาน)</td></tr>
+        <tr><td>5</td><td>Planned Standard Costs</td><td>Reports &gt; Cost Accounting</td><td>เปรียบเทียบต้นทุนข้าม cost version</td></tr>
+        <tr><td>6</td><td>Demand Forecast vs Actual</td><td>Reports &gt; Demand Planning</td><td>เปรียบเทียบพยากรณ์กับความต้องการจริงตามงวด</td></tr>
+        <tr><td>7</td><td>Demand History by Item</td><td>Reports &gt; Demand Planning</td><td>ประวัติจำนวนที่ใช้ย้อนหลัง</td></tr>
+        <tr><td>8</td><td>Work Order Report</td><td>Adv Mfg &gt; Planning Reports</td><td>WO ทั้งหมดแยกตามสถานะ</td></tr>
+        <tr><td>9</td><td>Material Issue Report</td><td>Adv Mfg &gt; Planning Reports</td><td>WO ที่เบิกน้อยกว่าที่ต้องการ</td></tr>
+        <tr><td>10</td><td>WO Production Results</td><td>Adv Mfg &gt; Planning Reports</td><td>จำนวนผลิตเสร็จแยกตาม WO</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>สูตร Saved Search</h2>
+
+    <h3>2.1 Work Order ที่ยังเปิดอยู่ แยกตาม Assembly</h3>
+    <ul>
+      <li><strong>ประเภท:</strong> Transaction | <strong>เงื่อนไข:</strong> Type=Work Order, Main Line=T, Status อยู่ใน (Planned, Released, In Process)</li>
+      <li><strong>คอลัมน์:</strong> Document #, Date, Assembly, Qty, Qty Built, สูตร Open Qty, Status, Location</li>
+      <li><strong>จัดกลุ่มตาม:</strong> Assembly Item | <strong>สรุป:</strong> ผลรวม Open Qty</li>
+    </ul>
+
+    <h3>2.2 Work Order ที่ล่าช้า</h3>
+    <ul>
+      <li><strong>สูตร:</strong> <code>TRUNC(SYSDATE) - TRUNC({enddate})</code> &gt; 0</li>
+      <li><strong>กลุ่มตามจำนวนวัน:</strong> 1-7 วัน / 8-30 วัน / &gt;30 วัน</li>
+    </ul>
+
+    <h3>2.3 วัตถุดิบขาดแคลนแยกตาม Work Order</h3>
+    <ul>
+      <li><strong>เงื่อนไข:</strong> Main Line=F (แถว component), เฉพาะ WO ที่เปิดอยู่</li>
+      <li><strong>สูตรขาดแคลน:</strong> <code>{quantity} - NVL({item.locationonhand},0)</code></li>
+      <li>กฎไฮไลท์: ขาดแคลน &gt; 0 &rarr; แสดงสีแดง</li>
+    </ul>
+
+    <h3>2.4 ยอดคงเหลือ WIP แยกตาม Location</h3>
+    <ul>
+      <li><strong>บัญชี:</strong> WIP control account</li>
+      <li><strong>ยอด WIP:</strong> <code>NVL({debitamount},0) - NVL({creditamount},0)</code></li>
+      <li>จัดกลุ่มตาม Location, Account</li>
+    </ul>
+
+    <h3>2.5 ผลต่าง Assembly Build (Standard Costing)</h3>
+    <ul>
+      <li><strong>Build Variance:</strong> <code>{actualtotalvalue} - {estimatedtotalvalue}</code></li>
+      <li>เรียงตามค่าสัมบูรณ์จากมากไปน้อย</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>KPIs ที่แนะนำสำหรับ Dashboard ผู้จัดการฝ่ายผลิต</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>KPI</th><th>แหล่งข้อมูล</th><th>ประเภท</th></tr>
+        <tr><td><strong>อัตราผลิตทันเวลา (On-Time Build %)</strong></td><td>WO ที่ Built: วันจริง &le; วันที่กำหนด</td><td>อัตราส่วน</td></tr>
+        <tr><td><strong>WIP ค้างนาน &gt; 30 วัน</strong></td><td>WO สถานะ In Process ที่เก่ากว่า 30 วัน</td><td>จำนวน</td></tr>
+        <tr><td><strong>จำนวน WO ที่ยังเปิดอยู่</strong></td><td>Open WOs search</td><td>จำนวน</td></tr>
+        <tr><td><strong>จำนวน WO ที่ล่าช้า</strong></td><td>Late WOs search</td><td>จำนวน</td></tr>
+        <tr><td><strong>รายการวัตถุดิบที่ขาด</strong></td><td>Shortage &gt; 0 search</td><td>จำนวน</td></tr>
+        <tr><td><strong>ยอดคงเหลือ WIP</strong></td><td>WIP Balance search</td><td>ผลรวม</td></tr>
+        <tr><td><strong>ผลต่างการผลิตเดือนนี้ (MTD)</strong></td><td>Build Variance search</td><td>ผลรวม</td></tr>
+        <tr><td><strong>ปริมาณผลิตต่อวัน (Throughput)</strong></td><td>Assembly Build ย้อนหลัง 30 วัน</td><td>เฉลี่ย/วัน</td></tr>
+        <tr><td><strong>อัตราของเสีย (Scrap Rate %)</strong></td><td>จำนวนของเสีย / จำนวนผลิต</td><td>อัตราส่วน</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ตรวจสอบ GL Impact &mdash; SuiteQL</h2>
+    <pre>SELECT
+  t.tranid            AS wo_or_build,
+  t.type              AS tran_type,
+  t.trandate,
+  loc.name            AS location,
+  acc.acctnumber || ' ' || acc.acctname AS account,
+  SUM(NVL(tal.debit,0))  AS debit_amt,
+  SUM(NVL(tal.credit,0)) AS credit_amt
+FROM transaction t
+JOIN transactionaccountingline tal ON tal.transaction = t.id
+JOIN account acc ON acc.id = tal.account
+LEFT JOIN location loc ON loc.id = t.location
+WHERE t.type IN ('WorkOrd','WrkOrdIss','WrkOrdCmpl',
+                 'WrkOrdClose','AsmBld','AsmUnbld')
+  AND t.posting = 'T'
+  AND t.trandate BETWEEN TO_DATE('2026-04-01','YYYY-MM-DD')
+                     AND TO_DATE('2026-04-30','YYYY-MM-DD')
+GROUP BY t.tranid, t.type, t.trandate, loc.name,
+         acc.acctnumber, acc.acctname
+HAVING SUM(NVL(tal.debit,0) - NVL(tal.credit,0)) &lt;&gt; 0
+ORDER BY ABS(SUM(NVL(tal.debit,0) - NVL(tal.credit,0))) DESC;</pre>
+    <p style="font-size:0.85rem;color:var(--text-light)">แสดงรายการ GL ที่ไม่สมดุล (ในระบบปกติควรไม่มีผลลัพธ์)</p>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div style="text-align:center;padding:2rem;color:var(--text-light);font-size:0.8rem;border-top:1px solid var(--border);margin-top:2rem;">
+  คู่มืออ้างอิง NetSuite Manufacturing &mdash; สร้างจาก manufacturing (1).zip
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.nav button');
+  const map = ['overview','s1','s2','s3','s4','s5','s6','s7'];
+  const idx = map.indexOf(id);
+  if (idx >= 0) btns[idx].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
